@@ -20,7 +20,11 @@ const ProjectGallery = ({ images, name }) => {
   const [active, setActive] = useState(null);
   const [longPages, setLongPages] = useState({});
   const items = useMemo(
-    () => images.map((src, i) => ({ src, alt: `${name} screen ${i + 1}` })),
+    () =>
+      images.map((image, i) => {
+        const item = typeof image === 'string' ? { src: image } : image;
+        return { ...item, alt: item.caption || `${name} screen ${i + 1}` };
+      }),
     [images, name]
   );
 
@@ -34,7 +38,12 @@ const ProjectGallery = ({ images, name }) => {
     <>
       <div className={styles.grid}>
         {items.map((img, i) => (
-          <Reveal key={img.src} delay={(i % 3) * 70}>
+          <Reveal
+            key={img.src}
+            as={img.caption ? 'figure' : 'div'}
+            className={img.caption ? styles.figure : undefined}
+            delay={(i % 3) * 70}
+          >
             <button
               type='button'
               className={`${styles.item} ${longPages[i] ? styles.long : ''}`}
@@ -65,6 +74,9 @@ const ProjectGallery = ({ images, name }) => {
                 </span>
               </span>
             </button>
+            {img.caption ? (
+              <figcaption className={styles.caption}>{img.caption}</figcaption>
+            ) : null}
           </Reveal>
         ))}
       </div>

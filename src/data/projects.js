@@ -1,3 +1,5 @@
+import { layaAbayas } from './laya-abayas';
+
 export const projectDetailsList = [
   {
     name: 'Cenna Supports',
@@ -240,6 +242,7 @@ export const projectDetailsList = [
       'https://res.cloudinary.com/dh7kygocu/image/upload/v1720710820/raseef%20images/iho92usont1bddydh38o.png',
     ],
   },
+  layaAbayas,
   {
     name: 'Zues Multi Vendor',
     slug: 'zues-multi-vendor',

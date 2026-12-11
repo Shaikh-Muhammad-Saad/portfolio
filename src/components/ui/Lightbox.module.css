@@ -47,6 +47,18 @@
   text-overflow: ellipsis;
 }
 
+.captioned {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.caption {
+  flex-basis: 100%;
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
 .iconBtn {
   display: grid;
   place-items: center;
