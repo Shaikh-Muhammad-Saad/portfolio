@@ -17,7 +17,7 @@ const viewSrc = (src) => {
 
 /**
  * Fullscreen image viewer.
- * images: [{ src, alt }]. Controlled via `index` (null = closed) and `onChange`.
+ * images: [{ src, alt, caption? }]. Controlled via `index` (null = closed) and `onChange`.
  */
 const Lightbox = ({ images, index, onChange, title }) => {
   const open = index !== null && index !== undefined;
@@ -117,12 +117,21 @@ const Lightbox = ({ images, index, onChange, title }) => {
       <div className={styles.backdrop} onClick={close} aria-hidden='true' />
 
       <div className={styles.topbar}>
-        <span className={styles.counter}>
+        <span
+          className={`${styles.counter} ${
+            current.caption ? styles.captioned : ''
+          }`}
+        >
           {title ? <strong>{title}</strong> : null}
           {count > 1 ? (
             <span>
               {String(index + 1).padStart(2, '0')} /{' '}
               {String(count).padStart(2, '0')}
+            </span>
+          ) : null}
+          {current.caption ? (
+            <span className={styles.caption} aria-live='polite'>
+              {current.caption}
             </span>
           ) : null}
         </span>
@@ -191,7 +200,9 @@ const Lightbox = ({ images, index, onChange, title }) => {
                   i === index ? styles.thumbActive : ''
                 }`}
                 onClick={() => onChange(i)}
-                aria-label={`Show image ${i + 1}`}
+                aria-label={
+                  img.caption ? `Show ${img.caption}` : `Show image ${i + 1}`
+                }
                 aria-current={i === index}
               >
                 <img
